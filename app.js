@@ -758,7 +758,7 @@ async function loadSelectedDay() {
   } = await sb
     .from('plan_exercises')
     .select('*')
-    .neq('notes', 'DUPLICADO - NO REALIZAR')
+    .or('notes.is.null,notes.neq.DUPLICADO - NO REALIZAR')
     .eq(
       'plan_id',
       plan.id
@@ -1986,7 +1986,7 @@ async function showPublicPlan(client) {
     } = await sb
       .from('plan_exercises')
       .select('*')
-      .neq('notes', 'DUPLICADO - NO REALIZAR')
+      .or('notes.is.null,notes.neq.DUPLICADO - NO REALIZAR')
       .in(
         'plan_id',
         planIds
